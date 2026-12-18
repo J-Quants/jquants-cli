@@ -1147,8 +1147,8 @@ pub struct MarginAlert {
     pub tse_mrgn_reg_cls: String,
 }
 
-// 信用取引残高（2026-09-25 申込分以降は日次）。PubDate と金額 6 項目（*Val）は
-// 2026-09-24 以前のデータでは null で返るため、PubDate は Option、金額は FlexString で受ける
+// 信用取引残高（2026-09-25 申込分以降は日次）。金額 6 項目（*Val）は 2026-09-24 以前の
+// データでは null で返るため FlexString で受ける。PubDate も値が無い行に備えて Option で受ける
 #[derive(Debug, Deserialize, Serialize, Clone)]
 pub struct MarginInterest {
     #[serde(rename = "PubDate")]
@@ -1718,7 +1718,7 @@ mod tests {
 
     #[test]
     fn test_deserialize_margin_interest_with_null_pub_date_and_values() {
-        // 2026-09-24 以前の週次データ: PubDate と金額 6 項目は null で返る
+        // PubDate と金額 6 項目が null の行（2026-09-24 以前の週次データの金額など）も読める
         let json = r#"{
             "data": [
                 {

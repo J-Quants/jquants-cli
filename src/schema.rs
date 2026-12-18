@@ -1071,7 +1071,7 @@ impl SchemaInfo for MarginInterest {
             FieldSchema {
                 name: "PubDate",
                 field_type: "string",
-                description: "公表日 (YYYY-MM-DD)。2026-09-25 申込分以降のみ（それ以前は null）",
+                description: "公表日 (YYYY-MM-DD)",
             },
             FieldSchema {
                 name: "Date",
