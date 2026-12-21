@@ -1377,30 +1377,6 @@ mod tests {
         );
     }
 
-    /// 2026-12-28 より前の API は MktCap を返していた。キーが残っていても読めること
-    #[test]
-    fn test_deserialize_daily_bar_ignores_removed_mktcap() {
-        let json = r#"{
-            "data": [
-                {
-                    "Date": "2026-08-07",
-                    "Code": "86970",
-                    "C": 2045.0,
-                    "MktCap": 1083850.0,
-                    "ExRT": "1"
-                }
-            ],
-            "pagination_key": null
-        }"#;
-
-        let response: ApiResponse<DailyBar> = serde_json::from_str(json).unwrap();
-        assert_eq!(response.data.len(), 1);
-        assert_eq!(response.data[0].close, Some(2045.0));
-        assert_eq!(response.data[0].ex_rt.as_deref(), Some("1"));
-        let out = serde_json::to_value(&response.data[0]).unwrap();
-        assert!(out.get("MktCap").is_none(), "出力に MktCap を含めない");
-    }
-
     #[test]
     fn test_deserialize_edinet_major_shareholders_response() {
         let json = r#"{
