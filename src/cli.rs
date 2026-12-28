@@ -263,6 +263,10 @@ pub enum EquitiesCommands {
         to: Option<String>,
     },
     /// Fetch daily bar data (株価四本値)
+    #[command(long_about = "\
+Fetch daily bar data (株価四本値)
+
+時価総額は含みません。時価総額は eq valuation の MktCap を使用してください。")]
     Daily {
         /// Stock code
         #[arg(long)]
@@ -289,7 +293,6 @@ pub enum EquitiesCommands {
 注意:
   ROE/FwdROE は小数で収録されます（0.2310 は 23.1% を表します）。パーセントではありません。
   MktCap は百万円単位で、自己株式を控除した株式数 × 当日終値で算出します。
-  eq daily の MktCap は自己株式を含む株式数を用いるため、値が一致しない場合があります。
   ETF・ETN・優先出資証券など算出対象外の銘柄は、データ行は返りますが指標が null になります。")]
     // --code と --date の併用は仕様上有効なため multiple(true) とする
     #[command(group = clap::ArgGroup::new("query").required(true).multiple(true))]

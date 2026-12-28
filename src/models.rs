@@ -249,8 +249,6 @@ pub struct DailyBar {
     pub afternoon_adj_close: Option<f64>,
     #[serde(rename = "AAdjVo")]
     pub afternoon_adj_volume: Option<f64>,
-    #[serde(rename = "MktCap")]
-    pub mkt_cap: Option<f64>,
     #[serde(rename = "ExRT")]
     pub ex_rt: Option<String>,
 }
@@ -1349,23 +1347,21 @@ mod tests {
     }
 
     #[test]
-    fn test_deserialize_daily_bar_with_mktcap_and_exrt() {
+    fn test_deserialize_daily_bar_with_exrt() {
         let json = r#"{
             "data": [
                 {
-                    "Date": "2026-08-07",
+                    "Date": "2026-12-28",
                     "Code": "86970",
                     "O": 2047.0,
                     "H": 2069.0,
                     "L": 2035.0,
                     "C": 2045.0,
-                    "MktCap": 1083850.0,
                     "ExRT": "1"
                 },
                 {
-                    "Date": "2026-08-07",
+                    "Date": "2026-12-28",
                     "Code": "13260",
-                    "MktCap": null,
                     "ExRT": null
                 }
             ],
@@ -1374,12 +1370,7 @@ mod tests {
 
         let response: ApiResponse<DailyBar> = serde_json::from_str(json).unwrap();
         assert_eq!(response.data.len(), 2);
-        assert_eq!(response.data[0].mkt_cap, Some(1083850.0));
         assert_eq!(response.data[0].ex_rt.as_deref(), Some("1"));
-        assert!(
-            response.data[1].mkt_cap.is_none(),
-            "ETF等・取引なし日は null → None"
-        );
         assert!(
             response.data[1].ex_rt.is_none(),
             "権利落ちが無い日は null → None"

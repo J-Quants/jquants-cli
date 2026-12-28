@@ -481,11 +481,6 @@ impl SchemaInfo for DailyBar {
                 description: "後場調整後出来高",
             },
             FieldSchema {
-                name: "MktCap",
-                field_type: "number?",
-                description: "時価総額（百万円）。指数用株式数が無い銘柄（ETF・ETN等）や取引が存在しない日は null",
-            },
-            FieldSchema {
                 name: "ExRT",
                 field_type: "string?",
                 description: "権利落種類（1: 株式分割 / 2: 株式併合 / 3: ライツイシュー。株式無償割当は 1 に含む）。該当する権利落ちが無い日は null",
@@ -493,7 +488,7 @@ impl SchemaInfo for DailyBar {
         ]
     }
     fn field_count() -> usize {
-        44
+        43
     }
 }
 
